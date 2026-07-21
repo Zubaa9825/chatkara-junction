@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatkara Junction </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Chart.js for Admin Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            dark: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(234, 88, 12, 0.15)',
+                        'card': '0 4px 20px rgba(0,0,0,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+
+</head>
+
+<body
+    class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MAIN HEADER NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <div
+                    class="w-12 h-12 bg-gradient-to-tr from-brand-600 to-amber-500 rounded-2xl flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid font-bold fa-utensils"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 leading-none">
+                        Chatkara<span class="text-brand-600">.</span>
+                    </h1>
+                    <span
+                        class="text-[10px] font-bold uppercase tracking-widest text-amber-600 block mt-0.5">JUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <button onclick="navigateTo('home')"
+                    class="nav-btn transition-colors hover:text-brand-600 font-semibold"
+                    data-target="home">Home</button>
+                <button onclick="navigateTo('menu')"
+                    class="nav-btn transition-colors hover:text-brand-600 font-semibold"
+                    data-target="menu">Menu</button>
+                <button onclick="navigateTo('about')"
+                    class="nav-btn transition-colors hover:text-brand-600 font-semibold"
+                    data-target="about">About</button>
+                <button onclick="navigateTo('gallery')"
+                    class="nav-btn transition-colors hover:text-brand-600 font-semibold"
+                    data-target="gallery">Gallery</button>
+                <!-- <button onclick="navigateTo('blog')" class="nav-btn transition-colors hover:text-brand-600 font-semibold" data-target="blog">Blog</button> -->
+                <button onclick="navigateTo('contact')"
+                    class="nav-btn transition-colors hover:text-brand-600 font-semibold"
+                    data-target="contact">Contact</button>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-3">
+
+                <!-- Quick Search Modal Trigger -->
+                <button onclick="navigateTo('menu')"
+                    class="p-2.5 text-gray-600 hover:text-brand-600 hover:bg-orange-50 rounded-full transition-all"
+                    title="Search Dishes">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+
+                <!-- Shopping Cart Trigger -->
+                <button onclick="toggleCartDrawer(true)"
+                    class="relative p-2.5 text-gray-600 hover:text-brand-600 hover:bg-orange-50 rounded-full transition-all">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-badge-count"
+                        class="absolute -top-1 -right-1 bg-brand-600 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md scale-0 transition-transform">0</span>
+                </button>
+
+                <!-- User Profile / Dashboard Link -->
+                <button onclick="navigateTo('dashboard')"
+                    class="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-orange-100 hover:text-brand-600 rounded-full transition-all">
+                    <i class="fa-solid fa-user-circle text-lg"></i>
+                    <span>Profile</span>
+                </button>
+
+                <!-- Admin Link -->
+                <button onclick="navigateTo('admin')"
+                    class="px-3 py-2 text-xs font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 rounded-xl transition-all flex items-center gap-1.5"
+                    title="Admin Portal">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()"
+                    class="md:hidden p-2 text-gray-700 hover:text-brand-600 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
+            <button onclick="navigateTo('home'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">Home</button>
+            <button onclick="navigateTo('menu'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">Food
+                Menu</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">About
+                Us</button>
+            <button onclick="navigateTo('gallery'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">Gallery</button>
+            <button onclick="navigateTo('blog'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">Blog</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-gray-700 hover:text-brand-600">Contact &
+                Reservation</button>
+            <button onclick="navigateTo('dashboard'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-brand-600 font-semibold">My Account &
+                Orders</button>
+            <button onclick="navigateTo('admin'); toggleMobileMenu();"
+                class="block w-full text-left py-2 text-base font-medium text-amber-700">Admin Dashboard</button>
+        </div>
+    </header>
+
+    <!-- CONTENT VIEWS WRAPPER -->
+    <main class="flex-grow">
+
+        <!-- VIEW 1: HOME PAGE -->
+        <section id="view-home" class="view-section transition-opacity duration-300">
+            <!-- Hero Banner -->
+            <div
+                class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-brand-900 text-white overflow-hidden py-16 lg:py-24">
+                <div
+                    class="absolute inset-0 opacity-20 bg-[radial-gradient(#ea580c_1px,transparent_1px)] [background-size:16px_16px]">
+                </div>
+
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <span
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-semibold uppercase tracking-wider">
+                            <i class="fa-solid fa-fire text-brand-500"></i> Authentic Flavors & Fast Delivery
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                            Chatkara Junction - <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-brand-500">Order
+                                Now!</span>
+                        </h1>
+                        <p class="text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0">
+                            Discover a wide variety of delicious meals including Chaats, Pizza, Burgers, Biryani,
+                            Chinese, South Indian, Tandoori BBQ, and refreshing beverages. Enjoy quality food,
+                            affordable prices, and lightning-fast delivery.
+                        </p>
+
+                        <!-- Hero Floating Search Bar -->
+                        <div class="pt-2 max-w-xl mx-auto lg:mx-0">
+                            <div
+                                class="bg-white p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row items-center gap-2">
+                                <div class="flex items-center gap-3 px-3 w-full text-gray-700">
+                                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-lg"></i>
+                                    <input type="text" id="hero-search-input"
+                                        placeholder="Search Chole Bhature, Dosa, Pizza..."
+                                        class="w-full bg-transparent py-2 focus:outline-none text-gray-800 placeholder-gray-400 text-sm font-medium">
+                                </div>
+                                <button onclick="handleHeroSearch()"
+                                    class="w-full sm:w-auto px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 shrink-0">
+                                    <span>Search</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Category Pills in Hero -->
+                        <div class="pt-4 flex flex-wrap justify-center lg:justify-start gap-3 text-sm">
+                            <button onclick="filterAndNavigateMenu('chaat')"
+                                class="bg-white/10 hover:bg-white/20 backdrop-blur px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                                <i class="fa-solid fa-bowl-food text-amber-400"></i> Menu
+                            </button>
+                            <button onclick="filterAndNavigateMenu('south-indian')"
+                                class="bg-white/10 hover:bg-white/20 backdrop-blur px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-amber-400"></i> Categories
+                            </button>
+                            <button onclick="navigateTo('about')"
+                                class="bg-white/10 hover:bg-white/20 backdrop-blur px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                                <i class="fa-solid fa-store text-amber-400"></i> Franchise
+                            </button>
+                            <button onclick="navigateTo('contact')"
+                                class="bg-white/10 hover:bg-white/20 backdrop-blur px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                                <i class="fa-solid fa-phone text-amber-400"></i> Contact
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative">
+                        <div
+                            class="relative mx-auto w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-brand-600 to-amber-400 p-2 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+                                alt="Delicious Food"
+                                class="w-full h-full object-cover rounded-full shadow-inner border-4 border-stone-900"
+                                onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Chatkara+Food'">
+                        </div>
+                        <!-- Floating Badge -->
+                        <div
+                            class="absolute -bottom-4 -left-4 bg-white text-gray-900 p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-orange-100">
+                            <div
+                                class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-500">Fastest Delivery</p>
+                                <p class="text-sm font-extrabold text-gray-800">Under 30 Mins</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Offers Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h2 class="text-2xl font-extrabold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-tags text-brand-600"></i> Featured Offers
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="bg-gradient-to-r from-amber-500 to-brand-600 rounded-2xl p-6 text-white shadow-soft relative overflow-hidden flex flex-col justify-between h-48">
+                        <div>
+                            <span
+                                class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase">Flat
+                                30% OFF</span>
+                            <h3 class="text-2xl font-black mt-2">Street Chaat Fiesta</h3>
+                            <p class="text-xs text-orange-100 mt-1">Use Code: CHATKARA30</p>
+                        </div>
+                        <button onclick="filterAndNavigateMenu('chaat')"
+                            class="self-start bg-white text-brand-700 hover:bg-orange-50 px-4 py-2 rounded-xl text-xs font-bold shadow transition-all">Order
+                            Now</button>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-red-600 to-amber-700 rounded-2xl p-6 text-white shadow-soft relative overflow-hidden flex flex-col justify-between h-48">
+                        <div>
+                            <span
+                                class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase">Special
+                                Combo</span>
+                            <h3 class="text-2xl font-black mt-2">Paneer South Indian Combo</h3>
+                            <p class="text-xs text-red-100 mt-1">Crispy Dosa + Filter Coffee</p>
+                        </div>
+                        <button onclick="filterAndNavigateMenu('south-indian')"
+                            class="self-start bg-white text-red-700 hover:bg-red-50 px-4 py-2 rounded-xl text-xs font-bold shadow transition-all">Order
+                            Now</button>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-amber-700 to-orange-800 rounded-2xl p-6 text-white shadow-soft relative overflow-hidden flex flex-col justify-between h-48">
+                        <div>
+                            <span
+                                class="bg-white/20 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase">Hot
+                                Sizzler</span>
+                            <h3 class="text-2xl font-black mt-2">Flame Tandoori Delights</h3>
+                            <p class="text-xs text-amber-100 mt-1">Authentic Charcoal Flavor</p>
+                        </div>
+                        <button onclick="filterAndNavigateMenu('tandoori')"
+                            class="self-start bg-white text-amber-900 hover:bg-amber-50 px-4 py-2 rounded-xl text-xs font-bold shadow transition-all">Order
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Items Carousel / Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-gray-900">Popular Items</h2>
+                        <p class="text-sm text-gray-500">Most ordered dishes by our happy foodies</p>
+                    </div>
+                    <button onclick="navigateTo('menu')"
+                        class="text-brand-600 font-bold hover:underline text-sm flex items-center gap-1">
+                        See All <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div id="home-popular-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Explore Categories Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-extrabold text-gray-900">Explore Categories</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div onclick="filterAndNavigateMenu('chaat')"
+                        class="cursor-pointer group bg-white rounded-2xl p-4 text-center border border-gray-100 hover:border-brand-500 shadow-card hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=300&q=80"
+                            alt="Chaat"
+                            class="w-24 h-24 object-cover rounded-full mx-auto mb-3 group-hover:scale-105 transition-transform"
+                            onerror="this.src='https://placehold.co/150/ea580c/white?text=Chaat'">
+                        <h3 class="font-bold text-gray-800 group-hover:text-brand-600">Crispy Chaat</h3>
+                        <p class="text-xs text-gray-500">12 Items</p>
+                    </div>
+
+                    <div onclick="filterAndNavigateMenu('chinese')"
+                        class="cursor-pointer group bg-white rounded-2xl p-4 text-center border border-gray-100 hover:border-brand-500 shadow-card hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=300&q=80"
+                            alt="Chinese"
+                            class="w-24 h-24 object-cover rounded-full mx-auto mb-3 group-hover:scale-105 transition-transform"
+                            onerror="this.src='https://placehold.co/150/ea580c/white?text=Chinese'">
+                        <h3 class="font-bold text-gray-800 group-hover:text-brand-600">Desi Chinese</h3>
+                        <p class="text-xs text-gray-500">18 Items</p>
+                    </div>
+
+                    <div onclick="filterAndNavigateMenu('south-indian')"
+                        class="cursor-pointer group bg-white rounded-2xl p-4 text-center border border-gray-100 hover:border-brand-500 shadow-card hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=300&q=80"
+                            alt="South Indian"
+                            class="w-24 h-24 object-cover rounded-full mx-auto mb-3 group-hover:scale-105 transition-transform"
+                            onerror="this.src='https://placehold.co/150/ea580c/white?text=South+Indian'">
+                        <h3 class="font-bold text-gray-800 group-hover:text-brand-600">South Indian</h3>
+                        <p class="text-xs text-gray-500">15 Items</p>
+                    </div>
+
+                    <div onclick="filterAndNavigateMenu('beverages')"
+                        class="cursor-pointer group bg-white rounded-2xl p-4 text-center border border-gray-100 hover:border-brand-500 shadow-card hover:shadow-xl transition-all">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80"
+                            alt="Beverages"
+                            class="w-24 h-24 object-cover rounded-full mx-auto mb-3 group-hover:scale-105 transition-transform"
+                            onerror="this.src='https://placehold.co/150/ea580c/white?text=Beverages'">
+                        <h3 class="font-bold text-gray-800 group-hover:text-brand-600">Beverages & Shakes</h3>
+                        <p class="text-xs text-gray-500">10 Items</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <div class="bg-stone-900 text-white py-16 mt-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl font-extrabold">Loved by 50,000+ Foodies</h2>
+                        <p class="text-stone-400 text-sm mt-2">Here is what our customers say about our authentic taste
+                            and service.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-stone-800/80 backdrop-blur p-6 rounded-2xl border border-stone-700">
+                            <div class="flex items-center gap-1 text-amber-400 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-stone-300 text-sm italic">"The Pav Bhaji and Gol Gappe at Chatkara Junction
+                                brought back childhood street food memories! Super fresh & hygienic."</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-brand-600 flex items-center justify-center font-bold">
+                                    R</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Rahul Sharma</h4>
+                                    <p class="text-xs text-stone-400">Regular Customer</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-800/80 backdrop-blur p-6 rounded-2xl border border-stone-700">
+                            <div class="flex items-center gap-1 text-amber-400 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-stone-300 text-sm italic">"Fast delivery, crisp Masala Dosa, and authentic
+                                coconut chutney. The online order system works flawlessly!"</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center font-bold">
+                                    P</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Priya Patel</h4>
+                                    <p class="text-xs text-stone-400">Verified Buyer</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-800/80 backdrop-blur p-6 rounded-2xl border border-stone-700">
+                            <div class="flex items-center gap-1 text-amber-400 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-stone-300 text-sm italic">"Tandoori Paneer Tikka was smoky and super juicy.
+                                Great packaging and warm delivery inside 25 mins."</p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center font-bold">
+                                    A</div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Ankit Verma</h4>
+                                    <p class="text-xs text-stone-400">Food Blogger</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FOOD MENU PAGE -->
+        <section id="view-menu" class="view-section hidden transition-opacity duration-300">
+            <div class="bg-orange-50 border-b border-orange-100 py-8">
+                <div
+                    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl font-black text-gray-900">Explore Our Full Menu</h1>
+                        <p class="text-gray-600 text-sm mt-1">Filtered by dietary choices, spicy levels, and popular
+                            picks.</p>
+                    </div>
+                    <div class="w-full md:w-80 relative">
+                        <i class="fa-solid fa-search absolute left-3 top-3 text-gray-400"></i>
+                        <input type="text" id="menu-search-input" onkeyup="renderMenuItems()"
+                            placeholder="Search menu..."
+                            class="w-full pl-10 pr-4 py-2 bg-white rounded-xl border border-gray-200 focus:outline-none focus:border-brand-500 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+
+                    <!-- Menu Sidebar Filters -->
+                    <aside
+                        class="lg:col-span-3 space-y-6 bg-white p-5 rounded-2xl border border-gray-100 shadow-sm h-fit">
+                        <div>
+                            <h3
+                                class="font-bold text-gray-900 mb-3 pb-2 border-b text-base flex items-center justify-between">
+                                <span>Categories</span>
+                                <button onclick="resetMenuFilters()"
+                                    class="text-xs text-brand-600 hover:underline font-normal">Reset</button>
+                            </h3>
+                            <div class="space-y-1" id="category-filter-list">
+                                <button onclick="setCategoryFilter('all')" data-cat="all"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-brand-50 text-brand-600 flex justify-between items-center">
+                                    <span>All Items</span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                                <button onclick="setCategoryFilter('chaat')" data-cat="chaat"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center">
+                                    <span>Street Chaat</span>
+                                    <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                                </button>
+                                <button onclick="setCategoryFilter('south-indian')" data-cat="south-indian"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center">
+                                    <span>South Indian</span>
+                                    <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                                </button>
+                                <button onclick="setCategoryFilter('chinese')" data-cat="chinese"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center">
+                                    <span>Desi Chinese</span>
+                                    <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                                </button>
+                                <button onclick="setCategoryFilter('tandoori')" data-cat="tandoori"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center">
+                                    <span>Tandoori Grill</span>
+                                    <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                                </button>
+                                <button onclick="setCategoryFilter('beverages')" data-cat="beverages"
+                                    class="cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center">
+                                    <span>Beverages & Sweets</span>
+                                    <i class="fa-solid fa-chevron-right text-xs text-gray-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Diet Preferences -->
+                        <div class="pt-4 border-t border-gray-100">
+                            <h3 class="font-bold text-gray-900 mb-3 text-sm">Dietary Preference</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                                    <input type="checkbox" id="filter-veg" onchange="renderMenuItems()"
+                                        class="rounded text-brand-600 focus:ring-brand-500">
+                                    <span class="inline-block w-3 h-3 rounded-full bg-emerald-600"></span> Veg Only
+                                </label>
+                                <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                                    <input type="checkbox" id="filter-nonveg" onchange="renderMenuItems()"
+                                        class="rounded text-brand-600 focus:ring-brand-500">
+                                    <span class="inline-block w-3 h-3 rounded-full bg-red-600"></span> Non-Veg
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range Slider -->
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-bold text-gray-900 text-sm">Max Price</h3>
+                                <span id="price-range-value" class="text-xs font-extrabold text-brand-600">₹500</span>
+                            </div>
+                            <input type="range" id="price-range" min="50" max="500" value="500" step="10"
+                                oninput="document.getElementById('price-range-value').innerText = '₹' + this.value; renderMenuItems();"
+                                class="w-full accent-brand-600">
+                        </div>
+                    </aside>
+
+                    <!-- Food Items Grid -->
+                    <main class="lg:col-span-9">
+                        <div id="menu-items-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Dynamically generated via renderMenuItems() -->
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: ABOUT US PAGE -->
+        <section id="view-about" class="view-section hidden transition-opacity duration-300">
+            <div class="bg-stone-900 text-white py-16">
+                <div class="max-w-5xl mx-auto px-4 text-center space-y-4">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-xs">Our Heritage</span>
+                    <h1 class="text-4xl font-extrabold sm:text-5xl">Crafting Flavorful Street Delights Since 2012</h1>
+                    <p class="text-stone-300 max-w-2xl mx-auto text-sm sm:text-base">Chatkara Junction was born out of a
+                        passion for authentic Indian street side food served in a modern, ultra-hygienic dining
+                        atmosphere.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-1">Our
+                            Mission</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Taste That Makes You Smile Every Time
+                        </h2>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+                            At Chatkara Junction, we blend ancient family recipes with modern culinary standards. From
+                            crisp tang of Pani Puri to smoky aroma of charcoal Tandoori Paneer, every plate is prepared
+                            using 100% cold-pressed oils, fresh organic produce, and ground spices.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-gray-100 text-center">
+                            <div>
+                                <h3 class="text-2xl font-black text-brand-600">100+</h3>
+                                <p class="text-xs text-gray-500 font-medium">Dishes Served</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-brand-600">15+</h3>
+                                <p class="text-xs text-gray-500 font-medium">Outlets Nationally</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-brand-600">4.8★</h3>
+                                <p class="text-xs text-gray-500 font-medium">User Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+                            alt="Restaurant Interior" class="rounded-2xl shadow-xl w-full object-cover h-96"
+                            onerror="this.src='https://placehold.co/600x400/ea580c/white?text=Chatkara+Ambiance'">
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div>
+                    <h2 class="text-2xl font-extrabold text-gray-900 text-center mb-10">Why Choose Chatkara Junction
+                    </h2>
+                    <div class="grid sm:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-3">
+                            <div
+                                class="w-14 h-14 bg-orange-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <h3 class="font-extrabold text-gray-800">100% Fresh Ingredients</h3>
+                            <p class="text-xs text-gray-500">No artificial food colors or synthetic preserves used in
+                                any dish.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-3">
+                            <div
+                                class="w-14 h-14 bg-orange-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold">
+                                <i class="fa-solid fa-pump-soap"></i>
+                            </div>
+                            <h3 class="font-extrabold text-gray-800">5-Star Hygiene Certified</h3>
+                            <p class="text-xs text-gray-500">Open kitchen layout with regular safety audits and
+                                contactless handling.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center space-y-3">
+                            <div
+                                class="w-14 h-14 bg-orange-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="font-extrabold text-gray-800">Superfast Delivery</h3>
+                            <p class="text-xs text-gray-500">Thermal insulated packaging to keep your food piping hot
+                                until delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: GALLERY PAGE -->
+        <section id="view-gallery" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <h1 class="text-3xl font-extrabold text-gray-900">Food & Dining Gallery</h1>
+                    <p class="text-sm text-gray-500 mt-2">Feast your eyes on our culinary creations, vibrant ambiance,
+                        and street food moments.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+                            alt="Special Chaat"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Chaat'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Special Pani Puri Platter</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80"
+                            alt="Noodles"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Noodles'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Schezwan Hakka Noodles</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=600&q=80"
+                            alt="Dosa"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Dosa'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Butter Masala Dosa</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80"
+                            alt="Paneer Tikka"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Paneer+Tikka'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Clay Tandoori Paneer</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+                            alt="Lassi"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Mango+Lassi'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Kulhad Mango Lassi</span>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-2xl shadow-sm h-64">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+                            alt="Dining Interior"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/400x400/ea580c/white?text=Dining+Interior'">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex items-end">
+                            <span class="text-white text-sm font-bold">Main Dining Section</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: BLOG PAGE -->
+        <section id="view-blog" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h1 class="text-3xl font-extrabold text-gray-900">Food Stories & Recipes</h1>
+                    <p class="text-sm text-gray-500 mt-2">Discover stories behind Indian street food culture, spices,
+                        and secret recipes.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <article
+                        class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+                            alt="Blog Post" class="w-full h-48 object-cover"
+                            onerror="this.src='https://placehold.co/600x300/ea580c/white?text=Street+Food+Secrets'">
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-600 bg-orange-50 px-2.5 py-1 rounded-full">Street
+                                Culture</span>
+                            <h3 class="font-extrabold text-lg text-gray-900 hover:text-brand-600 cursor-pointer">The
+                                Origin of Pani Puri Across Indian Regions</h3>
+                            <p class="text-gray-500 text-xs leading-relaxed">How Gol Gappe, Phuchka, and Pani Puri
+                                became India's most beloved street snack.</p>
+                            <div
+                                class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                                <span>July 18, 2026</span>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=600&q=80"
+                            alt="Blog Post" class="w-full h-48 object-cover"
+                            onerror="this.src='https://placehold.co/600x300/ea580c/white?text=Dosa+Fermentation'">
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-600 bg-orange-50 px-2.5 py-1 rounded-full">Kitchen
+                                Tips</span>
+                            <h3 class="font-extrabold text-lg text-gray-900 hover:text-brand-600 cursor-pointer">Secrets
+                                to Perfect Crispy Dosa Batter Fermentation</h3>
+                            <p class="text-gray-500 text-xs leading-relaxed">Pro-tips from our Master Chefs on
+                                temperature, proportions, and grinding techniques.</p>
+                            <div
+                                class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                                <span>July 12, 2026</span>
+                                <span>4 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+                            alt="Blog Post" class="w-full h-48 object-cover"
+                            onerror="this.src='https://placehold.co/600x300/ea580c/white?text=Spices+Guide'">
+                        <div class="p-6 space-y-3">
+                            <span class="text-xs font-bold text-brand-600 bg-orange-50 px-2.5 py-1 rounded-full">Spices
+                                & Health</span>
+                            <h3 class="font-extrabold text-lg text-gray-900 hover:text-brand-600 cursor-pointer">5
+                                Ayurvedic Spices Used in Our Daily Preparation</h3>
+                            <p class="text-gray-500 text-xs leading-relaxed">How cumin, coriander, turmeric, and
+                                asafoetida improve digestion while boosting flavor.</p>
+                            <div
+                                class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                                <span>June 30, 2026</span>
+                                <span>6 min read</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 6: CONTACT & TABLE RESERVATION PAGE -->
+        <section id="view-contact" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="grid lg:grid-cols-12 gap-10">
+
+                    <!-- Contact Info & Map Placeholder -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold text-brand-600 uppercase tracking-widest">Get In Touch</span>
+                            <h1 class="text-3xl font-extrabold text-gray-900 mt-1">Visit Us or Reserve a Table</h1>
+                            <p class="text-gray-500 text-sm mt-2">Have a question or planning a birthday party? Drop us
+                                a message or book your seats in advance.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-start gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-orange-100 text-brand-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm">Main Junction Branch</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">Plot 42, Food Court Boulevard, Central
+                                        Market, New Delhi - 110001</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-start gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-orange-100 text-brand-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm">Phone Support</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">+91 8510005460 / +91 11 4567 8900</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-start gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-orange-100 text-brand-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm">Email Inquiries</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">info@chatkarajunction.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hours Card -->
+                        <div
+                            class="bg-gradient-to-tr from-brand-600 to-amber-600 text-white p-6 rounded-2xl shadow-soft">
+                            <h3 class="font-extrabold text-base mb-2"><i class="fa-solid fa-clock mr-2"></i> Opening
+                                Hours</h3>
+                            <div class="text-xs space-y-1.5 opacity-90">
+                                <div class="flex justify-between"><span>Monday - Friday:</span> <span
+                                        class="font-bold">10:00 AM - 11:00 PM</span></div>
+                                <div class="flex justify-between"><span>Saturday - Sunday:</span> <span
+                                        class="font-bold">09:00 AM - 11:30 PM</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table Booking & Form -->
+                    <div class="lg:col-span-7 bg-white p-8 rounded-3xl border border-gray-100 shadow-xl">
+                        <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Book a Table Online</h2>
+
+                        <form onsubmit="handleTableReservation(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" required placeholder="John Doe"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number</label>
+                                    <input type="tel" required placeholder="+91 9876543210"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Date</label>
+                                    <input type="date" required
+                                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Time Slot</label>
+                                    <select required
+                                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500">
+                                        <option value="">Select Time</option>
+                                        <option>01:00 PM - Lunch</option>
+                                        <option>02:30 PM - Lunch</option>
+                                        <option>07:00 PM - Dinner</option>
+                                        <option>08:30 PM - Dinner</option>
+                                        <option>10:00 PM - Late Dinner</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Number of Guests</label>
+                                    <input type="number" min="1" max="20" value="2" required
+                                        class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Special Requests /
+                                    Occasion</label>
+                                <textarea rows="3"
+                                    placeholder="Birthday celebration, high chair needed, quiet corner..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-500"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all text-sm">
+                                Confirm Table Reservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 7: CHECKOUT PAGE -->
+        <section id="view-checkout" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <h1 class="text-3xl font-extrabold text-gray-900 mb-8">Proceed & Payment</h1>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Delivery Address & Payment Selection -->
+                    <div class="lg:col-span-7 space-y-6">
+
+                        <!-- Step 1: Address -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                            <h3 class="font-extrabold text-lg text-gray-900 flex items-center gap-2">
+                                <span
+                                    class="w-7 h-7 bg-brand-600 text-white rounded-full flex items-center justify-center text-xs">1</span>
+                                Delivery Address
+                            </h3>
+
+                            <form id="checkout-address-form" class="space-y-3">
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <input type="text" id="chk-name" required placeholder="Full Name"
+                                        value="Rahul Sharma"
+                                        class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                    <input type="tel" id="chk-phone" required placeholder="Mobile Number"
+                                        value="+91 9876543210"
+                                        class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                </div>
+                                <input type="text" id="chk-street" required
+                                    placeholder="Street Address / House No. / Flat"
+                                    value="Flat 402, Green Valley Apartments"
+                                    class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <input type="text" id="chk-city" required placeholder="City" value="New Delhi"
+                                        class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                    <input type="text" id="chk-pincode" required placeholder="PIN Code" value="110001"
+                                        class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm">
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Step 2: Payment Method -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                            <h3 class="font-extrabold text-lg text-gray-900 flex items-center gap-2">
+                                <span
+                                    class="w-7 h-7 bg-brand-600 text-white rounded-full flex items-center justify-center text-xs">2</span>
+                                Payment Options
+                            </h3>
+
+                            <div class="space-y-2">
+                                <label
+                                    class="flex items-center justify-between p-3.5 border rounded-xl cursor-pointer hover:border-brand-500 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="payment-method" value="upi" checked
+                                            class="text-brand-600 focus:ring-brand-500">
+                                        <div>
+                                            <p class="text-sm font-bold text-gray-800">UPI / QR Code</p>
+                                            <p class="text-xs text-gray-400">Google Pay, PhonePe, Paytm, BHIM</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-qrcode text-xl text-gray-400"></i>
+                                </label>
+
+                                <label
+                                    class="flex items-center justify-between p-3.5 border rounded-xl cursor-pointer hover:border-brand-500 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="payment-method" value="card"
+                                            class="text-brand-600 focus:ring-brand-500">
+                                        <div>
+                                            <p class="text-sm font-bold text-gray-800">Credit / Debit Card</p>
+                                            <p class="text-xs text-gray-400">Visa, MasterCard, RuPay</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-credit-card text-xl text-gray-400"></i>
+                                </label>
+
+                                <label
+                                    class="flex items-center justify-between p-3.5 border rounded-xl cursor-pointer hover:border-brand-500 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="payment-method" value="cod"
+                                            class="text-brand-600 focus:ring-brand-500">
+                                        <div>
+                                            <p class="text-sm font-bold text-gray-800">Cash on Delivery (COD)</p>
+                                            <p class="text-xs text-gray-400">Pay cash upon delivery</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-money-bill-wave text-xl text-gray-400"></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Card -->
+                    <div
+                        class="lg:col-span-5 bg-white p-6 rounded-2xl border border-gray-100 shadow-xl h-fit space-y-6">
+                        <h3 class="font-extrabold text-lg text-gray-900 border-b pb-3">Order Summary</h3>
+
+                        <div id="checkout-items-list" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                            <!-- Items inserted dynamically -->
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t text-sm">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal" class="font-semibold">₹0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Delivery Fee</span>
+                                <span class="text-green-600 font-semibold">FREE</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Taxes & Restaurant Charges</span>
+                                <span id="checkout-taxes" class="font-semibold">₹0</span>
+                            </div>
+                            <div id="checkout-discount-row"
+                                class="flex justify-between text-brand-600 font-bold hidden">
+                                <span>Discount</span>
+                                <span id="checkout-discount">-₹0</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-black text-gray-900 pt-2 border-t">
+                                <span>Total Payable</span>
+                                <span id="checkout-total" class="text-brand-600">₹0</span>
+                            </div>
+                        </div>
+
+                        <button onclick="placeFinalOrder()"
+                            class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-extrabold rounded-xl shadow-lg shadow-brand-500/30 transition-all text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>Place Order Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 8: CUSTOMER DASHBOARD PAGE -->
+        <section id="view-dashboard" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="grid lg:grid-cols-12 gap-8">
+
+                    <!-- Sidebar User Info -->
+                    <div
+                        class="lg:col-span-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-6 h-fit">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-16 h-16 rounded-full bg-gradient-to-tr from-brand-600 to-amber-500 text-white font-black text-2xl flex items-center justify-center shadow-md">
+                                RS
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-gray-900">Mohd Zubair</h2>
+                                <p class="text-xs text-gray-500">zubairyh60@gmail.com</p>
+                                <span
+                                    class="inline-block mt-1 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Gold
+                                    Foodie Member</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 text-sm font-semibold">
+                            <button onclick="switchDashTab('orders')"
+                                class="dash-tab-btn w-full text-left px-4 py-2.5 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left"></i>
+                                    Order History</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <button onclick="switchDashTab('addresses')"
+                                class="dash-tab-btn w-full text-left px-4 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-map-pin"></i> Saved
+                                    Addresses</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <button onclick="switchDashTab('rewards')"
+                                class="dash-tab-btn w-full text-left px-4 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-gift"></i> Rewards &
+                                    Coupons</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Main Content -->
+                    <div class="lg:col-span-8 space-y-6">
+
+                        <!-- Live Order Tracking Card -->
+                        <div id="live-order-tracker"
+                            class="bg-gradient-to-r from-stone-900 to-stone-800 text-white p-6 rounded-2xl shadow-xl space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span
+                                        class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-full uppercase border border-emerald-500/30">Live
+                                        Order #CJ-8902</span>
+                                    <h3 class="text-xl font-extrabold mt-2">Preparing Your Delicious Meal</h3>
+                                    <p class="text-xs text-stone-400 mt-0.5">Estimated Delivery: 22 Mins</p>
+                                </div>
+                                <button onclick="simulateOrderProgress()"
+                                    class="text-xs bg-brand-600 hover:bg-brand-700 px-3 py-1.5 rounded-lg font-bold">Simulate
+                                    Progress</button>
+                            </div>
+
+                            <!-- Progress Steps -->
+                            <div class="grid grid-cols-4 gap-2 pt-4 border-t border-stone-700 text-center">
+                                <div class="step-item text-brand-500">
+                                    <i class="fa-solid fa-check-circle text-lg"></i>
+                                    <p class="text-[11px] font-bold mt-1">Confirmed</p>
+                                </div>
+                                <div class="step-item text-amber-400" id="step-prep">
+                                    <i class="fa-solid fa-fire text-lg"></i>
+                                    <p class="text-[11px] font-bold mt-1">Cooking</p>
+                                </div>
+                                <div class="step-item text-stone-500" id="step-out">
+                                    <i class="fa-solid fa-motorcycle text-lg"></i>
+                                    <p class="text-[11px] font-bold mt-1">Out for Delivery</p>
+                                </div>
+                                <div class="step-item text-stone-500" id="step-done">
+                                    <i class="fa-solid fa-house-chimney text-lg"></i>
+                                    <p class="text-[11px] font-bold mt-1">Delivered</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Past Orders Section -->
+                        <div id="dash-tab-orders"
+                            class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                            <h3 class="font-extrabold text-lg text-gray-900">Past Orders</h3>
+
+                            <div id="past-orders-list" class="space-y-4">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Saved Addresses Tab -->
+                        <div id="dash-tab-addresses"
+                            class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4 hidden">
+                            <h3 class="font-extrabold text-lg text-gray-900">Saved Addresses</h3>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="p-4 border border-brand-500 bg-orange-50/50 rounded-2xl relative">
+                                    <span
+                                        class="bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">DEFAULT
+                                        HOME</span>
+                                    <h4 class="font-bold text-gray-800 text-sm mt-2">Rahul Sharma</h4>
+                                    <p class="text-xs text-gray-600 mt-1">Flat 402, Green Valley Apartments, Central
+                                        Market, New Delhi - 110001</p>
+                                    <p class="text-xs font-bold text-gray-700 mt-2">Ph: +91 8510005460</p>
+                                </div>
+                                <div
+                                    class="p-4 border border-dashed border-gray-300 rounded-2xl flex flex-col items-center justify-center text-center hover:bg-gray-50 cursor-pointer">
+                                    <i class="fa-solid fa-plus text-xl text-brand-600 mb-1"></i>
+                                    <span class="text-xs font-bold text-gray-700">Add New Address</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rewards Tab -->
+                        <div id="dash-tab-rewards"
+                            class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4 hidden">
+                            <h3 class="font-extrabold text-lg text-gray-900">Active Coupons & Reward Points</h3>
+                            <div
+                                class="bg-amber-50 p-4 rounded-xl border border-amber-200 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-bold text-amber-800">Your Chatkara Coins</p>
+                                    <p class="text-2xl font-black text-amber-900">450 Points</p>
+                                </div>
+                                <button class="px-4 py-2 bg-amber-600 text-white rounded-lg text-xs font-bold">Redeem
+                                    ₹45 Voucher</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 9: ADMIN PANEL -->
+        <section id="view-admin" class="view-section hidden transition-opacity duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <div>
+                        <h1 class="text-2xl font-black text-gray-900 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-brand-600"></i> Admin Analytics Portal
+                        </h1>
+                        <p class="text-xs text-gray-500 mt-0.5">Live store metrics, revenue analytics & menu management
+                        </p>
+                    </div>
+                    <button onclick="openAddItemModal()"
+                        class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Add New Menu Item
+                    </button>
+                </div>
+
+                <!-- Admin Metrics -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                        <span class="text-xs font-bold text-gray-400">Today's Revenue</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-1">₹34,850</h3>
+                        <span class="text-[11px] text-green-600 font-bold"><i class="fa-solid fa-arrow-up"></i> +14% vs
+                            yesterday</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                        <span class="text-xs font-bold text-gray-400">Total Orders</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-1">142</h3>
+                        <span class="text-[11px] text-green-600 font-bold"><i class="fa-solid fa-arrow-up"></i> +8% new
+                            customers</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                        <span class="text-xs font-bold text-gray-400">Active Items</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-1" id="admin-total-count">24</h3>
+                        <span class="text-[11px] text-amber-600 font-bold">Menu sync active</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                        <span class="text-xs font-bold text-gray-400">Avg Delivery Time</span>
+                        <h3 class="text-2xl font-black text-gray-900 mt-1">24 Mins</h3>
+                        <span class="text-[11px] text-green-600 font-bold">98.2% On-time</span>
+                    </div>
+                </div>
+
+                <!-- Admin Charts Grid -->
+                <div class="grid md:grid-cols-12 gap-6">
+                    <div class="md:col-span-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="font-extrabold text-gray-900 mb-4 text-sm">Weekly Revenue Trend</h3>
+                        <div class="h-64">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <h3 class="font-extrabold text-gray-900 mb-4 text-sm">Sales by Category</h3>
+                        <div class="h-64 flex items-center justify-center">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Orders Table -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <h3 class="font-extrabold text-gray-900 text-base">Recent Restaurant Orders</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-gray-600">
+                            <thead class="bg-gray-50 text-gray-700 uppercase font-bold text-[11px]">
+                                <tr>
+                                    <th class="p-3">Order ID</th>
+                                    <th class="p-3">Customer</th>
+                                    <th class="p-3">Items</th>
+                                    <th class="p-3">Amount</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="p-3 font-bold text-gray-900">#CJ-8902</td>
+                                    <td class="p-3">Rahul Sharma</td>
+                                    <td class="p-3">Chaat Platter, Masala Dosa x 2</td>
+                                    <td class="p-3 font-bold">₹500</td>
+                                    <td class="p-3"><span
+                                            class="px-2 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">Cooking</span>
+                                    </td>
+                                    <td class="p-3">
+                                        <button onclick="alert('Order status updated!')"
+                                            class="text-brand-600 hover:underline font-bold">Mark Ready</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-gray-900">#CJ-8901</td>
+                                    <td class="p-3">Priya Patel</td>
+                                    <td class="p-3">Schezwan Noodles, Mango Lassi</td>
+                                    <td class="p-3 font-bold">₹380</td>
+                                    <td class="p-3"><span
+                                            class="px-2 py-1 rounded-full bg-green-100 text-green-800 font-bold">Delivered</span>
+                                    </td>
+                                    <td class="p-3"><span class="text-gray-400">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SHOPPING CART SLIDE-OVER DRAWER -->
+    <div id="cart-drawer-overlay" onclick="toggleCartDrawer(false)"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    </div>
+
+    <aside id="cart-drawer"
+        class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <!-- Cart Drawer Header -->
+        <div class="p-5 border-b flex justify-between items-center bg-gray-50">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-brand-600 text-lg"></i>
+                <h2 class="font-extrabold text-gray-900 text-base">Your Food Basket</h2>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="text-gray-400 hover:text-gray-700 text-xl font-bold p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Drawer Body Items -->
+        <div id="cart-drawer-items" class="p-5 flex-grow overflow-y-auto space-y-4">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Cart Drawer Footer -->
+        <div class="p-5 border-t border-gray-100 bg-gray-50 space-y-3">
+            <!-- Coupon Input -->
+            <div class="flex gap-2">
+                <input type="text" id="coupon-code-input" placeholder="Coupon Code (e.g. CHATKARA30)"
+                    class="w-full px-3 py-2 bg-white rounded-xl border border-gray-200 text-xs focus:outline-none uppercase">
+                <button onclick="applyCoupon()"
+                    class="px-4 py-2 bg-stone-800 hover:bg-black text-white text-xs font-bold rounded-xl shrink-0">Apply</button>
+            </div>
+
+            <div class="space-y-1.5 text-xs text-gray-600">
+                <div class="flex justify-between">
+                    <span>Subtotal</span>
+                    <span id="cart-drawer-subtotal" class="font-bold text-gray-800">₹0</span>
+                </div>
+                <div id="cart-drawer-discount-row" class="flex justify-between text-brand-600 font-bold hidden">
+                    <span>Discount</span>
+                    <span id="cart-drawer-discount">-₹0</span>
+                </div>
+                <div class="flex justify-between text-sm font-black text-gray-900 pt-2 border-t">
+                    <span>Total Amount</span>
+                    <span id="cart-drawer-total" class="text-brand-600">₹0</span>
+                </div>
+            </div>
+
+            <button onclick="proceedToCheckout()"
+                class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-extrabold rounded-xl shadow-lg shadow-brand-500/30 transition-all text-sm flex items-center justify-center gap-2">
+                <span>Proceed to Order</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ADD ITEM MODAL FOR ADMIN -->
+    <div id="add-item-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-extrabold text-gray-900">Add New Dish to Menu</h3>
+                <button onclick="closeAddItemModal()" class="text-gray-400 hover:text-gray-600"><i
+                        class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleAddNewItem(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Dish Name</label>
+                    <input type="text" id="new-item-name" required placeholder="e.g. Special Pav Bhaji"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+                        <select id="new-item-cat" required
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                            <option value="chaat">Street Chaat</option>
+                            <option value="south-indian">South Indian</option>
+                            <option value="chinese">Desi Chinese</option>
+                            <option value="tandoori">Tandoori Grill</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Price (₹)</label>
+                        <input type="number" id="new-item-price" required placeholder="180"
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Diet Type</label>
+                    <select id="new-item-type" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm">
+                        <option value="veg">Vegetarian</option>
+                        <option value="nonveg">Non-Vegetarian</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full py-3 bg-brand-600 text-white font-bold rounded-xl text-sm shadow">Add Dish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer class="bg-stone-900 text-stone-300 border-t border-stone-800 pt-12 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white font-black text-lg">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-white">Chatkara<span class="text-brand-500">.</span></span>
+                </div>
+                <p class="text-xs text-stone-400 leading-relaxed">
+                    Bringing authentic Indian flavors, sizzling tandoori grills, and crispy chaats directly to your
+                    doorstep.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white text-sm mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="navigateTo('home')" class="hover:text-brand-500">Home</button></li>
+                    <li><button onclick="navigateTo('menu')" class="hover:text-brand-500">Food Menu</button></li>
+                    <li><button onclick="navigateTo('about')" class="hover:text-brand-500">Our Story</button></li>
+                    <li><button onclick="navigateTo('gallery')" class="hover:text-brand-500">Gallery</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white text-sm mb-3">Customer Support</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="navigateTo('contact')" class="hover:text-brand-500">Book a Table</button></li>
+                    <li><button onclick="navigateTo('dashboard')" class="hover:text-brand-500">Order Tracking</button>
+                    </li>
+                    <li><a href="#" class="hover:text-brand-500">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-brand-500">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white text-sm mb-3">Stay Connected</h4>
+                <div class="flex gap-3 text-lg mb-4">
+                    <a href="#"
+                        class="w-9 h-9 bg-stone-800 hover:bg-brand-600 text-white rounded-xl flex items-center justify-center transition-colors"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        class="w-9 h-9 bg-stone-800 hover:bg-brand-600 text-white rounded-xl flex items-center justify-center transition-colors"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        class="w-9 h-9 bg-stone-800 hover:bg-brand-600 text-white rounded-xl flex items-center justify-center transition-colors"><i
+                            class="fa-brands fa-x-twitter"></i></a>
+                </div>
+                <p class="text-[11px] text-stone-500">Subscribe to get 20% off your first order!</p>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-stone-800 pt-6 text-center text-xs text-stone-500">
+            © 2026 Chatkara Junction. All rights reserved. Designed for Food Lovers.
+        </div>
+    </footer>
+
+    <script>
+        /* APP STATE */
+        const state = {
+            activeView: 'home',
+            activeCategory: 'all',
+            cart: [],
+            appliedDiscount: 0,
+            menu: [
+                { id: 1, name: "Special Dahi Gol Gappe", category: "chaat", price: 150, rating: 4.9, isVeg: true, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80", desc: "Crispy puris stuffed with spiced potatoes and sweet yoghurt" },
+                { id: 2, name: "Butter Masala Dosa", category: "south-indian", price: 220, rating: 4.8, isVeg: true, image: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80", desc: "Crisp rice crepe served with potato masala & trio chutney" },
+                { id: 3, name: "Schezwan Hakka Noodles", category: "chinese", price: 240, rating: 4.7, isVeg: true, image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80", desc: "Wok-tossed noodles in spicy garlic schezwan sauce" },
+                { id: 4, name: "Charcoal Tandoori Paneer", category: "tandoori", price: 290, rating: 4.9, isVeg: true, image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=400&q=80", desc: "Cottage cheese marinated in rich spiced yoghurt grill" },
+                { id: 5, name: "Kulhad Thick Mango Lassi", category: "beverages", price: 110, rating: 4.9, isVeg: true, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80", desc: "Churned curd blended with Alphonso mangoes" },
+                { id: 6, name: "Amritsari Chole Bhature", category: "chaat", price: 210, rating: 4.8, isVeg: true, image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=400&q=80", desc: "Fluffy bhaturas served with spicy dark chickpeas" },
+                { id: 7, name: "Chicken Tikka Kebab", category: "tandoori", price: 340, rating: 4.7, isVeg: false, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=80", desc: "Juicy chicken bites marinated in charcoal spices" },
+                { id: 8, name: "Crispy Vegetable Spring Rolls", category: "chinese", price: 190, rating: 4.6, isVeg: true, image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80", desc: "Golden fried rolls stuffed with seasoned cabbage and carrots" }
+            ],
+            pastOrders: [
+                { id: "CJ-8902", date: "Today, 02:15 PM", status: "Cooking", total: 500, items: ["Special Dahi Gol Gappe x 2", "Butter Masala Dosa x 1"] },
+                { id: "CJ-8750", date: "15 July 2026", status: "Delivered", total: 340, items: ["Chicken Tikka Kebab x 1"] }
+            ]
+        };
+
+        /* ROUTING SYSTEM */
+        function navigateTo(viewId) {
+            state.activeView = viewId;
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update active header button highlight
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === viewId) {
+                    btn.classList.add('text-brand-600');
+                } else {
+                    btn.classList.remove('text-brand-600');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'menu') renderMenuItems();
+            if (viewId === 'checkout') renderCheckoutSummary();
+            if (viewId === 'admin') renderAdminCharts();
+            if (viewId === 'dashboard') renderPastOrders();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /* CART DRAWER & LOGIC */
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function addToCart(itemId) {
+            const item = state.menu.find(m => m.id === itemId);
+            if (!item) return;
+
+            const existing = state.cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                state.cart.push({ ...item, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${item.name}" to cart!`);
+        }
+
+        function updateQty(itemId, delta) {
+            const index = state.cart.findIndex(c => c.id === itemId);
+            if (index !== -1) {
+                state.cart[index].qty += delta;
+                if (state.cart[index].qty <= 0) {
+                    state.cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge-count');
+            const totalQty = state.cart.reduce((acc, c) => acc + c.qty, 0);
+
+            badge.innerText = totalQty;
+            if (totalQty > 0) {
+                badge.classList.remove('scale-0');
+            } else {
+                badge.classList.add('scale-0');
+            }
+
+            // Render drawer items
+            const container = document.getElementById('cart-drawer-items');
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-basket-shopping text-4xl text-gray-300"></i>
+                        <p class="text-sm font-bold text-gray-500">Your basket is empty</p>
+                        <button onclick="navigateTo('menu'); toggleCartDrawer(false);" class="text-xs text-brand-600 font-bold hover:underline">Explore Menu</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = state.cart.map(item => `
+                    <div class="flex items-center gap-3 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                        <img src="${item.image}" class="w-14 h-14 object-cover rounded-xl shrink-0" onerror="this.src='https://placehold.co/100/ea580c/white?text=Food'">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-xs text-gray-800 line-clamp-1">${item.name}</h4>
+                            <p class="text-xs font-black text-brand-600 mt-0.5">₹${item.price * item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-lg border border-gray-200">
+                            <button onclick="updateQty(${item.id}, -1)" class="text-xs font-bold text-gray-600 px-1">-</button>
+                            <span class="text-xs font-bold text-gray-800">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="text-xs font-bold text-gray-600 px-1">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Calculations
+            const subtotal = state.cart.reduce((acc, c) => acc + (c.price * c.qty), 0);
+            const discount = Math.min(subtotal * state.appliedDiscount, 100);
+            const total = Math.max(0, subtotal - discount);
+
+            document.getElementById('cart-drawer-subtotal').innerText = `₹${subtotal}`;
+            document.getElementById('cart-drawer-total').innerText = `₹${total}`;
+
+            const discRow = document.getElementById('cart-drawer-discount-row');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('cart-drawer-discount').innerText = `-₹${discount.toFixed(0)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('coupon-code-input').value.trim().toUpperCase();
+            if (input === 'CHATKARA30') {
+                state.appliedDiscount = 0.3;
+                showToast("30% Coupon applied successfully!");
+            } else if (input === 'CHATKARA20') {
+                state.appliedDiscount = 0.2;
+                showToast("20% Coupon applied successfully!");
+            } else {
+                showToast("Invalid Coupon Code! Try CHATKARA30");
+            }
+            updateCartUI();
+        }
+
+        function proceedToCheckout() {
+            if (state.cart.length === 0) {
+                showToast("Please add items to cart before checkout!");
+                return;
+            }
+            toggleCartDrawer(false);
+            navigateTo('checkout');
+        }
+
+        function renderCheckoutSummary() {
+            const container = document.getElementById('checkout-items-list');
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold text-gray-800">${item.name} <span class="text-gray-400">x${item.qty}</span></span>
+                    <span class="font-bold">₹${item.price * item.qty}</span>
+                </div>
+            `).join('');
+
+            const subtotal = state.cart.reduce((acc, c) => acc + (c.price * c.qty), 0);
+            const taxes = Math.round(subtotal * 0.05); // 5% GST
+            const discount = Math.min(subtotal * state.appliedDiscount, 100);
+            const total = subtotal + taxes - discount;
+
+            document.getElementById('checkout-subtotal').innerText = `₹${subtotal}`;
+            document.getElementById('checkout-taxes').innerText = `₹${taxes}`;
+            document.getElementById('checkout-total').innerText = `₹${total}`;
+
+            const discRow = document.getElementById('checkout-discount-row');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('checkout-discount').innerText = `-₹${discount.toFixed(0)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+        }
+
+        function placeFinalOrder() {
+            if (state.cart.length === 0) return;
+
+            const newOrder = {
+                id: `CJ-${Math.floor(1000 + Math.random() * 9000)}`,
+                date: "Just now",
+                status: "Confirmed",
+                total: document.getElementById('checkout-total').innerText,
+                items: state.cart.map(c => `${c.name} x ${c.qty}`)
+            };
+
+            state.pastOrders.unshift(newOrder);
+            state.cart = [];
+            updateCartUI();
+
+            showToast("Order Placed Successfully! 🎉");
+            navigateTo('dashboard');
+        }
+
+        /* MENU FILTERING & RENDERING */
+        function filterAndNavigateMenu(cat) {
+            state.activeCategory = cat;
+            navigateTo('menu');
+        }
+
+        function setCategoryFilter(cat) {
+            state.activeCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-brand-50 text-brand-600 flex justify-between items-center";
+                } else {
+                    btn.className = "cat-filter-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-brand-600 flex justify-between items-center";
+                }
+            });
+            renderMenuItems();
+        }
+
+        function resetMenuFilters() {
+            document.getElementById('menu-search-input').value = '';
+            document.getElementById('filter-veg').checked = false;
+            document.getElementById('filter-nonveg').checked = false;
+            document.getElementById('price-range').value = 500;
+            document.getElementById('price-range-value').innerText = '₹500';
+            setCategoryFilter('all');
+        }
+
+        function renderMenuItems() {
+            const query = (document.getElementById('menu-search-input')?.value || '').toLowerCase();
+            const vegOnly = document.getElementById('filter-veg')?.checked;
+            const nonVegOnly = document.getElementById('filter-nonveg')?.checked;
+            const maxPrice = Number(document.getElementById('price-range')?.value || 500);
+
+            const filtered = state.menu.filter(item => {
+                const matchCat = state.activeCategory === 'all' || item.category === state.activeCategory;
+                const matchQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                const matchPrice = item.price <= maxPrice;
+
+                let matchDiet = true;
+                if (vegOnly && !nonVegOnly) matchDiet = item.isVeg;
+                if (nonVegOnly && !vegOnly) matchDiet = !item.isVeg;
+
+                return matchCat && matchQuery && matchPrice && matchDiet;
+            });
+
+            const grid = document.getElementById('menu-items-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fa-solid fa-utensils text-4xl text-gray-300 mb-2"></i>
+                        <p class="text-base font-bold text-gray-600">No dishes match your filter</p>
+                        <button onclick="resetMenuFilters()" class="mt-2 text-xs text-brand-600 font-bold hover:underline">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-card food-card-shadow overflow-hidden flex flex-col justify-between">
+                    <div class="relative h-44 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/ea580c/white?text=Food'">
+                        <span class="absolute top-3 left-3 w-4 h-4 rounded-sm border-2 ${item.isVeg ? 'border-green-600 bg-white' : 'border-red-600 bg-white'} flex items-center justify-center">
+                            <span class="w-2 h-2 rounded-full ${item.isVeg ? 'badge-veg' : 'badge-nonveg'}"></span>
+                        </span>
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-0.5 rounded-full text-xs font-extrabold text-amber-600 shadow">
+                            <i class="fa-solid fa-star text-amber-400"></i> ${item.rating}
+                        </span>
+                    </div>
+
+                    <div class="p-4 space-y-2 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-base text-gray-900">${item.name}</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2 mt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between mt-2">
+                            <span class="text-lg font-black text-gray-900">₹${item.price}</span>
+                            <button onclick="addToCart(${item.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs shadow-md shadow-brand-500/20 transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderHomePopularItems() {
+            const container = document.getElementById('home-popular-grid');
+            if (!container) return;
+
+            const popular = state.menu.slice(0, 4);
+            container.innerHTML = popular.map(item => `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-card food-card-shadow p-4 space-y-3 flex flex-col justify-between">
+                    <div class="relative h-40 rounded-xl overflow-hidden">
+                        <img src="${item.image}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/ea580c/white?text=Food'">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-0.5 rounded-full text-xs font-bold text-amber-600">
+                            ★ ${item.rating}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-gray-800">${item.name}</h3>
+                        <p class="text-xs text-brand-600 font-extrabold mt-1">₹${item.price}</p>
+                    </div>
+                    <button onclick="addToCart(${item.id})" class="w-full py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs transition-all">
+                        Add To Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleHeroSearch() {
+            const val = document.getElementById('hero-search-input').value;
+            if (val) {
+                navigateTo('menu');
+                setTimeout(() => {
+                    const searchInput = document.getElementById('menu-search-input');
+                    if (searchInput) {
+                        searchInput.value = val;
+                        renderMenuItems();
+                    }
+                }, 100);
+            }
+        }
+
+        /* CUSTOMER DASHBOARD */
+        function renderPastOrders() {
+            const list = document.getElementById('past-orders-list');
+            list.innerHTML = state.pastOrders.map(ord => `
+                <div class="p-4 border border-gray-100 rounded-2xl bg-gray-50/50 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <div>
+                            <span class="font-black text-gray-900">${ord.id}</span>
+                            <span class="text-gray-400 ml-2">${ord.date}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${ord.status === 'Delivered' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">
+                            ${ord.status}
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-600 font-medium">${ord.items.join(', ')}</p>
+                    <div class="flex justify-between items-center pt-2 border-t border-gray-200 text-xs">
+                        <span class="font-extrabold text-gray-800">Total: ${typeof ord.total === 'number' ? '₹' + ord.total : ord.total}</span>
+                        <button onclick="showToast('Reordered items!')" class="text-brand-600 font-bold hover:underline">Reorder</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchDashTab(tab) {
+            document.getElementById('dash-tab-orders').classList.add('hidden');
+            document.getElementById('dash-tab-addresses').classList.add('hidden');
+            document.getElementById('dash-tab-rewards').classList.add('hidden');
+
+            document.getElementById(`dash-tab-${tab}`).classList.remove('hidden');
+        }
+
+        function simulateOrderProgress() {
+            const stepOut = document.getElementById('step-out');
+            const stepDone = document.getElementById('step-done');
+
+            stepOut.className = "step-item text-brand-500 animate-pulse";
+            showToast("Order status updated: Driver assigned & on the way!");
+
+            setTimeout(() => {
+                stepDone.className = "step-item text-green-500 font-bold";
+                showToast("Order status updated: Delivered!");
+            }, 3000);
+        }
+
+        /* TABLE RESERVATION */
+        function handleTableReservation(e) {
+            e.preventDefault();
+            showToast("Table Reservation Confirmed! Confirmation sent via SMS.");
+            e.target.reset();
+        }
+
+        /* ADMIN PANEL CHARTS */
+        let revenueChartInstance = null;
+        let categoryChartInstance = null;
+
+        function renderAdminCharts() {
+            document.getElementById('admin-total-count').innerText = state.menu.length;
+
+            const ctx1 = document.getElementById('revenueChart')?.getContext('2d');
+            const ctx2 = document.getElementById('categoryChart')?.getContext('2d');
+
+            if (ctx1) {
+                if (revenueChartInstance) revenueChartInstance.destroy();
+                revenueChartInstance = new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Revenue (₹)',
+                            data: [18000, 22000, 19500, 28000, 32000, 45000, 34850],
+                            borderColor: '#ea580c',
+                            backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+
+            if (ctx2) {
+                if (categoryChartInstance) categoryChartInstance.destroy();
+                categoryChartInstance = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Chaat', 'South Indian', 'Chinese', 'Tandoori'],
+                        datasets: [{
+                            data: [40, 25, 20, 15],
+                            backgroundColor: ['#ea580c', '#d97706', '#16a34a', '#dc2626']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+        }
+
+        function openAddItemModal() {
+            document.getElementById('add-item-modal').classList.remove('hidden');
+        }
+
+        function closeAddItemModal() {
+            document.getElementById('add-item-modal').classList.add('hidden');
+        }
+
+        function handleAddNewItem(e) {
+            e.preventDefault();
+            const newItem = {
+                id: state.menu.length + 1,
+                name: document.getElementById('new-item-name').value,
+                category: document.getElementById('new-item-cat').value,
+                price: Number(document.getElementById('new-item-price').value),
+                rating: 5.0,
+                isVeg: document.getElementById('new-item-type').value === 'veg',
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80",
+                desc: "Delicious newly added chef signature dish"
+            };
+
+            state.menu.unshift(newItem);
+            closeAddItemModal();
+            showToast(`Added "${newItem.name}" to menu!`);
+            renderAdminCharts();
+            e.target.reset();
+        }
+
+        /* TOAST UTILITY */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'animate-toast bg-stone-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 border border-stone-800';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-brand-500"></i> <span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        /* INITIALIZATION */
+        window.onload = function () {
+            renderHomePopularItems();
+            updateCartUI();
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+
+   /* ==========================================
+   Hide Scrollbar (Chrome, Safari, Edge)
+========================================== */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide Scrollbar (Firefox & IE) */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ==========================================
+   Food Card Hover Effect
+========================================== */
+.food-card-shadow {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    will-change: transform;
+    border-radius: 16px;
+}
+
+.food-card-shadow:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(234, 88, 12, 0.25);
+}
+
+/* ==========================================
+   Veg & Non-Veg Badges
+========================================== */
+.badge-veg {
+    background: #16a34a;
+    color: #fff;
+}
+
+.badge-nonveg {
+    background: #dc2626;
+    color: #fff;
+}
+
+/* ==========================================
+   Toast Notification Animation
+========================================== */
+@keyframes toastSlideUp {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-toast {
+    animation: toastSlideUp 0.35s ease forwards;
+}
+
+/* ==========================================
+   Button Hover Effects
+========================================== */
+.btn-primary {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(234, 88, 12, 0.3);
+}
+
+/* ==========================================
+   Food Image Zoom
+========================================== */
+.food-image {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.food-image img {
+    transition: transform 0.4s ease;
+}
+
+.food-card-shadow:hover .food-image img {
+    transform: scale(1.08);
+}
+
+/* ==========================================
+   Category Card Hover
+========================================== */
+.category-card {
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    background: #fff7ed;
+    color: #ea580c;
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   Smooth Scrolling
+========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+@media (max-width: 768px) {
+    .food-card-shadow:hover {
+        transform: none;
+        box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    }
+
+    .food-image img {
+        height: auto;
+    }
+}
